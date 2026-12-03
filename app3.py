@@ -146,9 +146,7 @@ with tabs[1]:
             fig.add_bar(y=['Cakupan kebutuhan'],x=[value],name=label,orientation='h',marker_color=color,hovertemplate='%{x:.2f} L<extra>%{fullData.name}</extra>')
         fig.update_layout(template='plotly_white',barmode='stack',height=155,margin=dict(l=10,r=10,t=35,b=25),legend=dict(orientation='h',y=1.22,x=0),xaxis_title='Liter',yaxis=dict(showticklabels=False),paper_bgcolor='white',plot_bgcolor='white',font_color=NAVY)
         draw(fig,'coverage')
-    with st.expander('Lihat rumus Model Base'):
-        for formula in [r'K=D\times P',r'Q=\max(0,K-S)',r'X=\max(0,C-S)',r'Q_{rekomendasi}=\min(Q,X)',r'B=Q_{rekomendasi}\times H']: st.latex(formula)
-        st.caption('Harga memengaruhi biaya, bukan jumlah liter rekomendasi. Batas anggaran berfungsi sebagai peringatan.')
+
 
 with tabs[0]:
     section('01 / Overview','Ringkasan operasional','Seluruh periode data historis yang dimuat.')
@@ -233,6 +231,9 @@ with tabs[4]:
     st.write('DBMS: workbook Excel sebagai sumber data. MBMS: SMA3 dan perhitungan rekomendasi dengan pembatas kapasitas. DGMS: antarmuka dashboard untuk input, visualisasi, dan peringatan.')
     st.markdown('**Parameter model**')
     st.dataframe(pd.DataFrame([('D','Perkiraan kebutuhan','L/hari'),('P','Periode pembelian','hari/siklus'),('S','Stok layak pakai','L'),('C','Kapasitas penyimpanan','L'),('H','Harga susu','Rp/L'),('K','Kebutuhan siklus','L/siklus'),('Q','Kebutuhan pembelian dasar','L/siklus'),('X','Sisa kapasitas','L'),('Q rekomendasi','Rekomendasi pembelian','L/siklus'),('B','Estimasi biaya','Rp/siklus')],columns=['Simbol','Definisi','Satuan']),hide_index=True,use_container_width=True)
+    with st.expander('Lihat rumus Model Base'):
+        for formula in [r'K=D\times P',r'Q=\max(0,K-S)',r'X=\max(0,C-S)',r'Q_{rekomendasi}=\min(Q,X)',r'B=Q_{rekomendasi}\times H']: st.latex(formula)
+        st.caption('Harga memengaruhi biaya, bukan jumlah liter rekomendasi. Batas anggaran berfungsi sebagai peringatan.')
     st.info('Gunakan file .xlsx dengan empat sheet sumber yang sama. Baris boleh ditambah. Data batch, stok, dan transaksi perlu diperbarui secara konsisten; hasil forecast dan simulasi dihitung ulang di Python.')
     st.caption('Tidak ada login admin, penyimpanan unggahan permanen, atau pengubahan workbook otomatis. Jangan unggah data rahasia ke aplikasi publik. Validasi umur, kualitas susu, kapasitas aktual, dan harga terbaru sebelum pembelian.')
 st.divider()
